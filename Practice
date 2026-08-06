@@ -1,0 +1,18 @@
+EXEC SQL DECLARE emp_cursor CURSOR FOR
+    SELECT employee_id, employee_name
+    FROM employee;
+
+EXEC SQL OPEN emp_cursor;
+
+while (1) {
+    EXEC SQL FETCH emp_cursor
+        INTO :employee_id, :employee_name;
+
+    if (sqlca.sqlcode == 1403) {
+        break;
+    }
+
+    printf("%d %s\n", employee_id, employee_name);
+}
+
+EXEC SQL CLOSE emp_cursor;
